@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sokrateka — Matemáticas</title>
+    <link rel="stylesheet" href="matematicas.css">
+</head>
+<body>
+    <div class="math-wrapper">
+        <div class="main-card">
+            <h1 id="math-title">🧮 Matemáticas</h1>
+            <p class="subtitle" id="math-subtitle">Aprende las tablas y practica operaciones paso a paso.</p>
+
+            <div class="mode-tabs">
+                <button id="tab-tables" class="tab-btn active">✖️ Tablas de Multiplicar</button>
+                <button id="tab-ops" class="tab-btn">🎯 Practicar Operaciones</button>
+            </div>
+
+            <!-- Modo 1: Estudio de tablas -->
+            <section id="panel-tables">
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label id="lbl-table-select" for="tableSelect">Tabla del:</label>
+                        <select id="tableSelect" class="custom-select"></select>
+                    </div>
+                    <div class="control-group">
+                        <label id="lbl-table-max" for="tableMax">Hasta el:</label>
+                        <select id="tableMax" class="custom-select">
+                            <option value="10" selected>10</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-actions">
+                    <button id="btn-toggle-hide" class="btn-secondary">👁️ Ocultar resultados</button>
+                    <button id="btn-practice-this" class="btn-play">Practicar esta tabla</button>
+                </div>
+
+                <div id="table-grid" class="table-grid"></div>
+            </section>
+
+            <!-- Modo 2: Práctica de operaciones -->
+            <section id="panel-ops" style="display: none;">
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label id="lbl-op-type" for="opType">Operación:</label>
+                        <select id="opType" class="custom-select">
+                            <option value="mul">Multiplicación (×)</option>
+                            <option value="add">Suma (+)</option>
+                            <option value="sub">Resta (−)</option>
+                            <option value="div">División (÷)</option>
+                            <option value="mix">Mixto</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label id="lbl-difficulty" for="difficultySelect">Nivel:</label>
+                        <select id="difficultySelect" class="custom-select">
+                            <option value="easy">Fácil</option>
+                            <option value="medium" selected>Medio</option>
+                            <option value="hard">Avanzado</option>
+                        </select>
+                    </div>
+                    <div class="control-group" id="fixed-table-group">
+                        <label id="lbl-fixed-table" for="fixedTableSelect">Tabla fija:</label>
+                        <select id="fixedTableSelect" class="custom-select"></select>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <span class="stat-badge score" id="badge-score">✅ Aciertos: 0</span>
+                    <span class="stat-badge streak" id="badge-streak">🔥 Racha: 0</span>
+                    <span class="stat-badge" id="badge-total">📊 Total: 0</span>
+                </div>
+
+                <div class="question-box" id="question-text">7 × 8 = ?</div>
+                <div class="options-grid" id="options-grid"></div>
+                <div class="feedback-msg" id="feedback-msg"></div>
+
+                <button id="btn-next" class="btn-play" style="display: none;">Siguiente ➜</button>
+
+                <div class="mistakes-box" id="mistakes-box" style="display: none;">
+                    <div class="mistakes-header">
+                        <strong id="mistakes-title">📖 Para repasar:</strong>
+                        <button id="btn-clear-mistakes" class="btn-secondary">Limpiar</button>
+                    </div>
+                    <div id="mistakes-list"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="matematicas.js"></script>
+</body>
+</html>

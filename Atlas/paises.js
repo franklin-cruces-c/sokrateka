@@ -56,7 +56,7 @@
     }).addTo(map);
 
     let namesVisible = false;
-    let currentLang = "en";
+    let currentLang = "es";
     let geojsonLayer = null;
     let selectedLayer = null;
     const labelsLayer = L.layerGroup().addTo(map);
@@ -229,6 +229,12 @@
             updateMap("all");
             map.flyTo([20, 0], 2);
         };
+
+        const t = i18n[currentLang];
+        document.getElementById("resetBtn").textContent = t.reset;
+        document.getElementById("toggleNamesBtn").textContent = namesVisible ? t.show : t.hide;
+        document.getElementById("labelFilter").textContent = t.filter;
+        document.getElementById("btnExit").textContent = t.exit;
 
         updateMap();
     } catch (e) { console.error(e); }

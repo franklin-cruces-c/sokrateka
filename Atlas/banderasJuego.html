@@ -12,15 +12,15 @@
             <h1>🌍 Configura tu Aventura</h1>
             <div class="setup-grid">
                 <div class="setup-group">
-                    <label>👥 Exploradores</label>
+                    <label id="lbl-mode">👥 Exploradores</label>
                     <select id="gameMode" class="custom-select">
-                        <option value="1">Solo Nicole (1)</option>
+                        <option value="1">1 Jugador</option>
                         <option value="2">Duo (2)</option>
                         <option value="3" selected>Equipo Familiar (3)</option>
                     </select>
                 </div>
                 <div class="setup-group">
-                    <label>📍 Continente</label>
+                    <label id="lbl-continent">📍 Continente</label>
                     <select id="continentFilter" class="custom-select">
                         <option value="all">Todo el Mundo</option>
                         <option value="Africa">África</option>
@@ -31,7 +31,7 @@
                     </select>
                 </div>
                 <div class="setup-group">
-                    <label>⏱️ Tiempo</label>
+                    <label id="lbl-time">⏱️ Tiempo</label>
                     <select id="timeLimit" class="custom-select">
                         <option value="0">Sin límite</option>
                         <option value="180">3 Minutos</option>
@@ -39,7 +39,7 @@
                     </select>
                 </div>
                 <div class="setup-group">
-                    <label>🚩 Banderas</label>
+                    <label id="lbl-flags">🚩 Banderas</label>
                     <select id="flagLimit" class="custom-select">
                         <option value="10" selected>10</option>
                         <option value="20">20</option>
@@ -49,10 +49,11 @@
             </div>
 
             <div class="players-grid" id="names-container">
-                <div class="input-box p1-border"><label>1°</label><input type="text" id="p1-name" value="Nicole"></div>
-                <div class="input-box p2-border"><label>2°</label><input type="text" id="p2-name" value="Nidia"></div>
-                <div class="input-box p3-border"><label>3°</label><input type="text" id="p3-name" value="Franklin"></div>
+                <div class="input-box p1-border" id="p1-box"><label>1°</label><input type="text" id="p1-name" value="Nicole"></div>
+                <div class="input-box p2-border" id="p2-box"><label>2°</label><input type="text" id="p2-name" value="Nidia"></div>
+                <div class="input-box p3-border" id="p3-box"><label>3°</label><input type="text" id="p3-name" value="Franklin"></div>
             </div>
+            <button id="resume-game-btn" class="btn-secondary" style="display: none; width: 100%; margin-bottom: 10px;">📂 Reanudar Partida Guardada</button>
             <button id="start-game-btn" class="btn-play">¡Empezar Desafío!</button>
         </div>
 
@@ -80,13 +81,13 @@
         </div>
 
         <div id="results-screen" class="main-card" style="display: none;">
-            <h2>📊 Resumen de la Aventura</h2>
+            <h2 id="results-title">📊 Resumen de la Aventura</h2>
             <div id="final-stats-container"></div>
             <div class="study-box">
-                <h3>💡 Recomendaciones de estudio:</h3>
+                <h3 id="study-title">💡 Recomendaciones de estudio:</h3>
                 <div id="study-recommendations"></div>
             </div>
-            <button onclick="location.reload()" class="btn-play" style="margin-top:20px">Jugar de Nuevo</button>
+            <button id="play-again-btn" onclick="location.reload()" class="btn-play" style="margin-top:20px">Jugar de Nuevo</button>
         </div>
     </div>
     <script src="banderasJuego.js"></script>

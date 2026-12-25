@@ -223,14 +223,12 @@
     countriesGeoJson,
     restCountriesData,
     capitalsData,
-    kosovoGeoJson,
-    vaticanGeoJson
+    kosovoGeoJson
   ] = await Promise.all([
     fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json").then(r => r.json()),
     fetch("https://restcountries.com/v3.1/all?fields=name,flags,population,languages,currencies,capital,area,latlng,cca3").then(r => r.json()),
     fetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world_country_and_usa_states_latitude_and_longitude_values.csv").then(r => r.text()),
-    fetch("https://raw.githubusercontent.com/isellsoap/deutschlandGeoJSON/main/geojson/kosovo.geojson").then(r => r.json()).catch(() => null),
-    fetch("https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/communes/75056.geojson").then(r => r.json()).catch(() => null)
+    fetch("https://raw.githubusercontent.com/isellsoap/deutschlandGeoJSON/main/geojson/kosovo.geojson").then(r => r.json()).catch(() => null)
   ]);
 
   const europeCountryNames = new Set([

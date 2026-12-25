@@ -3,6 +3,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sokrateka</title>
     <link rel="stylesheet" href="style_portal.css">
 </head>
@@ -19,8 +20,12 @@
                         <option value="es">Español 🇪🇸</option>
                         <option value="en">English 🇺🇸</option>
                     </select>
-                    <p class="seccion">GEOGRAFÍA</p>
+                    <p class="seccion">ATLAS (GEOGRAFÍA)</p>
                     <button onclick="ir('Atlas/paises.html')">🌍 Mapa Atlas</button>
+                    <button onclick="ir('Atlas/capitales.html')">🏛️ Europa y Capitales</button>
+                    <p class="seccion">MATEMÁTICAS</p>
+                    <button onclick="ir('Matematicas/matematicas.html')">🧮 Tablas y Operaciones</button>
+                    <p class="seccion">JUEGOS</p>
                     <button onclick="ir('Atlas/banderasJuego.html')">🚩 Juego Banderas</button>
                 </nav>
             </div>
@@ -31,10 +36,14 @@
     </div>
     <script>
         const visor = document.getElementById('visor');
+        const langSelect = document.getElementById('global-lang');
         function ir(url) { visor.src = url; }
         function notificarIdioma(lang) {
             visor.contentWindow.postMessage({ tipo: 'SET_LANGUAGE', lang: lang }, '*');
         }
+        visor.addEventListener('load', () => {
+            notificarIdioma(langSelect.value);
+        });
         document.getElementById('btn-cerrar').onclick = () => {
             document.getElementById('contenedor-principal').classList.replace('menu-activo', 'menu-oculto');
             document.getElementById('btn-abrir').style.display = 'block';

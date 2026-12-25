@@ -2,11 +2,10 @@
 #map-actions {
     position: absolute;
     top: 80px;
-    left: 12px; /* Ajustado un poco a la derecha para alineación visual perfecta */
+    left: 10px;
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    /* Sombra y bordes idénticos a los controles nativos de Leaflet */
     box-shadow: 0 1px 5px rgba(0,0,0,0.4);
     border: 2px solid rgba(0,0,0,0.2);
     border-radius: 4px;
@@ -39,4 +38,31 @@
 
 #map-actions button:hover, .select-mini-wrapper:hover {
     background: #f4f4f4;
+}
+
+/* El combo box "invisible" que solo muestra el icono centrado */
+.select-mini-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#continentProxy {
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Centrar icono 🌐 dentro del wrapper */
+.select-mini-wrapper span {
+    font-size: 16px;
+    pointer-events: none;
 }

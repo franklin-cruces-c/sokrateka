@@ -4,80 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Interactive Map</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    />
     <link rel="stylesheet" href="paises.css">
     <link rel="stylesheet" href="style_mapa.css">
-    <style>
-        /* Ocultar el menú original antiguo que tapaba el mapa */
-        .controls { display: none !important; }
-
-        /* Contenedor de botones alineado con Leaflet */
-        #map-actions {
-            position: absolute;
-            top: 80px; /* Separación estándar de Leaflet */
-            left: 10px;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 1px 5px rgba(0,0,0,0.3); /* Misma sombra de Leaflet */
-            border-radius: 4px; /* Bordes redondeados del bloque */
-        }
-
-        /* AJUSTE DE PRECISIÓN: Forzar mismo tamaño y estilo que los botones +/- de Leaflet */
-        #map-actions button, .select-mini-wrapper {
-            width: 30px !important;  /* Tamaño exacto estándar de Leaflet */
-            height: 30px !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            background: white;
-            border: none;
-            border-bottom: 1px solid #ccc; /* Separación interna igual al zoom */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px !important; /* Tamaño de icono cómodo para este espacio */
-            cursor: pointer;
-            transition: background 0.2s;
-            box-sizing: border-box; /* Asegura que el borde no sume tamaño */
-        }
-
-        /* Quitar borde inferior al último botón */
-        #map-actions button:last-child, .select-mini-wrapper:last-child {
-            border-bottom: none;
-        }
-
-        /* Estilo hover idéntico a Leaflet */
-        #map-actions button:hover, .select-mini-wrapper:hover {
-            background: #f4f4f4;
-        }
-
-        /* El combo box "invisible" que solo muestra el icono centrado */
-        .select-mini-wrapper {
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #continentProxy {
-            width: 100% !important;
-            height: 100% !important;
-            opacity: 0; /* Lo hace invisible pero clickable */
-            cursor: pointer;
-            position: absolute;
-            top: 0;
-            left: 0;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-
-        /* Centrar icono 🌐 dentro del wrapper */
-        .select-mini-wrapper span {
-            font-size: 16px;
-            pointer-events: none; /* Asegura que el click pase al select */
-        }
-    </style>
 </head>
 <body>
 
@@ -100,7 +34,7 @@
     </div>
 
     <div style="display:none">
-        <select id="languageSelect"><option value="en">en</option><option value="es">es</option></select>
+        <select id="languageSelect"><option value="es" selected>es</option><option value="en">en</option></select>
         <select id="continentSelect">
             <option value="all">all</option><option value="Europe">Europe</option>
             <option value="Africa">Africa</option><option value="Americas">Americas</option>
@@ -113,20 +47,37 @@
 
     <div id="map"></div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
     <script src="paises.js"></script>
 
     <script>
+        const continentLabels = {
+            es: { all: "Todo el Mundo", Europe: "Europa", Africa: "África", Americas: "América", Asia: "Asia", Oceania: "Oceanía" },
+            en: { all: "All World", Europe: "Europe", Africa: "Africa", Americas: "Americas", Asia: "Asia", Oceania: "Oceania" }
+        };
+
         // Sincronización de Idioma
         window.addEventListener('message', (event) => {
-            if (event.data.tipo === 'SET_LANGUAGE') {
-                const lang = event.data.lang;
+            if (event.data?.tipo === 'SET_LANGUAGE') {
+                const lang = event.data.lang === 'en' ? 'en' : 'es';
                 const isEs = lang === 'es';
 
                 // Actualizar Tooltips
                 document.getElementById('btn-reset').title = isEs ? "Reiniciar Mundo" : "Reset World";
                 document.getElementById('btn-names').title = isEs ? "Nombres" : "Names";
                 document.getElementById('cont-tooltip').title = isEs ? "Filtrar Continente" : "Filter Continent";
+
+                // Actualizar etiquetas del selector de continentes
+                const proxy = document.getElementById('continentProxy');
+                Array.from(proxy.options).forEach(opt => {
+                    if (continentLabels[lang][opt.value]) {
+                        opt.textContent = continentLabels[lang][opt.value];
+                    }
+                });
 
                 // Sincronizar con paises.js
                 const langSelect = document.getElementById("languageSelect");

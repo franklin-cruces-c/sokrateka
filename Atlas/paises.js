@@ -49,11 +49,9 @@
         maxBoundsViscosity: 1.0
     }).setView([20, 0], 2);
 
-    // Se usa 'voyager_nolabels' que tiene un azul de agua mucho más estético
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", {
-        noWrap: true,
-        bounds: [[-90, -180], [90, 180]]
-    }).addTo(map);
+    // Mapa base limpio sin API key: océano azul (#add8e6 en CSS) + polígonos GeoJSON
+    // (CartoDB voyager_nolabels pasó a requerir API key)
+    map.attributionControl.addAttribution("GeoJSON &copy; johan/world.geo.json | Data &copy; REST Countries");
 
     let namesVisible = false;
     let currentLang = "es";

@@ -47,7 +47,7 @@ Aplicación educativa para niños con secciones modulares (**Atlas de Geografía
 ## 🛠️ Tecnologías Utilizadas
 
 - **Frontend**: HTML5 Semántico, CSS3 (Flexbox/Grid), JavaScript ES6+
-- **Mapas**: [Leaflet.js](https://leafletjs.com/) con capas de OpenStreetMap y CartoDB
+- **Mapas**: [Leaflet.js](https://leafletjs.com/) con capa de OpenStreetMap (mapa de Europa) y polígonos GeoJSON sobre fondo oceánico (mapa mundial)
 - **Datos**: 
   - [REST Countries API](https://restcountries.com/) (datos de países, banderas, etc.)
   - GeoJSON de fronteras mundiales (github.com/johan/world.geo.json)
